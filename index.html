@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Warframe Checklist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #0A0A0F;
+      --card:     #12151F;
+      --card2:    #1A1F2E;
+      --border:   #252A3A;
+      --text:     #E8EDF5;
+      --muted:    #6B7A99;
+      --gold:     #C8A96E;
+      --gold-dim: #7A6340;
+      --blue:     #6E9EC8;
+      --purple:   #9E7EC8;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      padding-bottom: 48px;
+    }
+
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--card); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+    /* ── Header ── */
+    #header {
+      background: linear-gradient(180deg, #0D1020 0%, var(--bg) 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 28px 24px 20px;
+      margin-bottom: 24px;
+    }
+    #header-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .eyebrow {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    h1 {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 32px;
+      letter-spacing: 0.04em;
+      line-height: 1;
+    }
+    .subtitle {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* ── Clocks ── */
+    #clocks { display: flex; gap: 12px; flex-wrap: wrap; }
+    .clock-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 18px;
+      text-align: center;
+      min-width: 140px;
+    }
+    .clock-label {
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .clock-value {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 26px;
+      letter-spacing: 0.05em;
+      line-height: 1;
+    }
+    .clock-daily  { color: var(--gold); }
+    .clock-weekly { color: var(--blue); }
+
+    /* ── Grid ── */
+    #content {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .full-width { grid-column: 1 / -1; }
+
+    @media (max-width: 600px) {
+      #content { grid-template-columns: 1fr; }
+      .full-width { grid-column: 1; }
+    }
+
+    /* ── Section card ── */
+    .section-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 20px 14px;
+    }
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      border-radius: 20px;
+      padding: 2px 8px;
+      letter-spacing: 0.05em;
+    }
+    .badge-gold   { color: var(--gold);   background: rgba(200,169,110,0.12); border: 1px solid rgba(200,169,110,0.27); }
+    .badge-blue   { color: var(--blue);   background: rgba(110,158,200,0.12); border: 1px solid rgba(110,158,200,0.27); }
+    .badge-purple { color: var(--purple); background: rgba(158,126,200,0.12); border: 1px solid rgba(158,126,200,0.27); }
+
+    /* ── Check items ── */
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      margin-bottom: 6px;
+      transition: background 0.15s, border-color 0.15s, opacity 0.15s;
+      user-select: none;
+    }
+    .check-item:hover { background: rgba(255,255,255,0.03); }
+    .check-item.checked { opacity: 0.6; }
+    .check-item.checked-gold   { background: rgba(200,169,110,0.07); border-color: var(--gold-dim); }
+    .check-item.checked-blue   { background: rgba(110,158,200,0.07); border-color: rgba(110,158,200,0.4); }
+    .check-item.checked-purple { background: rgba(158,126,200,0.07); border-color: rgba(158,126,200,0.4); }
+
+    .checkbox {
+      width: 18px; height: 18px;
+      border-radius: 4px;
+      border: 2px solid var(--muted);
+      background: transparent;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+    .checkbox svg { display: none; }
+    .checkbox.checked-gold   { border-color: var(--gold);   background: var(--gold); }
+    .checkbox.checked-blue   { border-color: var(--blue);   background: var(--blue); }
+    .checkbox.checked-purple { border-color: var(--purple); background: var(--purple); }
+    .checkbox.checked-gold svg,
+    .checkbox.checked-blue svg,
+    .checkbox.checked-purple svg { display: block; }
+
+    .check-label {
+      font-size: 14px;
+      color: var(--text);
+      transition: color 0.15s, text-decoration 0.15s;
+    }
+    .check-item.checked .check-label {
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    /* ── Custom tasks ── */
+    .custom-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      margin-bottom: 6px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .custom-item.active-purple {
+      background: rgba(158,126,200,0.07);
+      border-color: rgba(158,126,200,0.27);
+    }
+    .custom-item.active-gold {
+      background: rgba(200,169,110,0.07);
+      border-color: rgba(200,169,110,0.27);
+    }
+    .type-pill {
+      font-size: 11px;
+      color: var(--muted);
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1px 7px;
+      flex-shrink: 0;
+    }
+    .remove-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1;
+      padding: 0 4px;
+      flex-shrink: 0;
+      transition: color 0.15s;
+    }
+    .remove-btn:hover { color: #E05C5C; }
+
+    .timer-value {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.05em;
+      color: var(--gold);
+      margin-left: auto;
+    }
+    .timer-value.done { color: #E05C5C; }
+    .timer-clear-btn {
+      background: none; border: none; cursor: pointer;
+      color: var(--muted); font-size: 12px; padding: 0 2px;
+    }
+
+    .start-btn {
+      margin-left: auto;
+      background: rgba(200,169,110,0.12);
+      border: 1px solid var(--gold-dim);
+      color: var(--gold);
+      border-radius: 6px;
+      padding: 4px 12px;
+      cursor: pointer;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0.05em;
+      transition: background 0.15s;
+    }
+    .start-btn:hover { background: rgba(200,169,110,0.22); }
+
+    /* ── Add task form ── */
+    #add-btn {
+      width: 100%;
+      margin-top: 4px;
+      background: none;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      cursor: pointer;
+      color: var(--muted);
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    #add-btn:hover { border-color: var(--gold-dim); color: var(--gold); }
+
+    #task-form {
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-top: 8px;
+      display: none;
+    }
+    #task-form.open { display: block; }
+
+    .form-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .form-input, .form-select {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 8px 12px;
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      outline: none;
+    }
+    .form-input { flex: 1; min-width: 180px; }
+    .form-input::placeholder { color: var(--muted); }
+    .form-select option { background: var(--card2); }
+
+    #timer-row {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    #timer-row.visible { display: flex; }
+    .timer-num {
+      width: 60px;
+      text-align: center;
+    }
+    .timer-unit { font-size: 13px; color: var(--muted); }
+
+    .form-actions { display: flex; gap: 8px; }
+    .btn-add {
+      background: linear-gradient(135deg, var(--gold) 0%, #A8863A 100%);
+      border: none;
+      border-radius: 7px;
+      padding: 8px 20px;
+      cursor: pointer;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      color: #0A0A0F;
+      letter-spacing: 0.08em;
+    }
+    .btn-cancel {
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 8px 16px;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .empty-msg {
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+      padding: 16px 0;
+    }
+
+    /* checkmark SVG template */
+    .check-svg { pointer-events: none; }
+  </style>
+</head>
+<body>
+
+<!-- Header -->
+<div id="header">
+  <div id="header-inner">
+    <div>
+      <div class="eyebrow">Tenno Operations</div>
+      <h1>WARFRAME CHECKLIST</h1>
+      <p class="subtitle">Track your daily &amp; weekly objectives. Resets automatically at UTC midnight.</p>
+    </div>
+    <div id="clocks">
+      <div class="clock-card">
+        <div class="clock-label">Daily Reset</div>
+        <div class="clock-value clock-daily" id="clock-daily">--:--:--</div>
+      </div>
+      <div class="clock-card">
+        <div class="clock-label">Weekly Reset</div>
+        <div class="clock-value clock-weekly" id="clock-weekly">--:--:--</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Main content -->
+<div id="content">
+
+  <!-- Daily -->
+  <div>
+    <div class="section-card">
+      <div class="section-header">
+        <span class="section-title">Daily Tasks</span>
+        <span class="badge badge-gold" id="daily-badge">0/8</span>
+      </div>
+      <div id="daily-list"></div>
+    </div>
+  </div>
+
+  <!-- Weekly -->
+  <div>
+    <div class="section-card">
+      <div class="section-header">
+        <span class="section-title">Weekly Tasks</span>
+        <span class="badge badge-blue" id="weekly-badge">0/5</span>
+      </div>
+      <div id="weekly-list"></div>
+    </div>
+  </div>
+
+  <!-- Custom tasks -->
+  <div class="full-width">
+    <div class="section-card">
+      <div class="section-header">
+        <span class="section-title">Custom Tasks</span>
+        <span class="badge badge-purple" id="custom-badge" style="display:none"></span>
+      </div>
+      <div id="custom-list"></div>
+      <p class="empty-msg" id="custom-empty">No custom tasks yet. Add one below.</p>
+
+      <button id="add-btn">+ Add custom task</button>
+
+      <div id="task-form">
+        <div class="form-row">
+          <input class="form-input" id="new-label" placeholder="Task name…" />
+          <select class="form-select" id="new-type">
+            <option value="daily">Daily</option>
+            <option value="weekly">Weekly</option>
+            <option value="timer">Timer</option>
+          </select>
+        </div>
+        <div id="timer-row">
+          <span class="timer-unit">Duration:</span>
+          <input class="form-input timer-num" id="timer-h" type="number" min="0" value="0" />
+          <span class="timer-unit">h</span>
+          <input class="form-input timer-num" id="timer-m" type="number" min="0" max="59" value="30" />
+          <span class="timer-unit">m</span>
+        </div>
+        <div class="form-actions">
+          <button class="btn-add" id="confirm-add">ADD TASK</button>
+          <button class="btn-cancel" id="cancel-add">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ── Data ────────────────────────────────────────────────────────────────────
+
+const BUILTIN_DAILY = [
+  { id: "d1", label: "Daily Tribute" },
+  { id: "d2", label: "Sortie" },
+  { id: "d3", label: "Forma Crafting (claim/start)" },
+  { id: "d4", label: "Syndicate Standing Cap" },
+  { id: "d5", label: "Daily Synthesis Target" },
+  { id: "d6", label: "Nightwave Daily Acts" },
+  { id: "d7", label: "Void Fissure Run" },
+  { id: "d8", label: "Baro Ki'Teer Check" },
+];
+
+const BUILTIN_WEEKLY = [
+  { id: "w1", label: "Archon Hunt" },
+  { id: "w2", label: "Weekly Nightwave Acts" },
+  { id: "w3", label: "Steel Path Circuit" },
+  { id: "w4", label: "Conclave Challenges" },
+  { id: "w5", label: "Circuit Incarnon Rotation" },
+];
+
+// ── Reset key helpers ────────────────────────────────────────────────────────
+
+function getDailyKey() {
+  const n = new Date();
+  return `${n.getUTCFullYear()}-${n.getUTCMonth()}-${n.getUTCDate()}`;
+}
+
+function getWeeklyKey() {
+  const n = new Date();
+  const day = n.getUTCDay();
+  const diff = day === 0 ? -6 : 1 - day;
+  const mon = new Date(n);
+  mon.setUTCDate(n.getUTCDate() + diff);
+  return `${mon.getUTCFullYear()}-${mon.getUTCMonth()}-${mon.getUTCDate()}`;
+}
+
+function msUntilMidnight() {
+  const n = new Date();
+  return new Date(Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate() + 1)) - n;
+}
+
+function msUntilMonday() {
+  const n = new Date();
+  const day = n.getUTCDay();
+  const days = day === 1 ? 7 : (8 - day) % 7 || 7;
+  return new Date(Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate() + days)) - n;
+}
+
+function fmtHMS(ms) {
+  if (ms <= 0) return "00:00:00";
+  const s = Math.floor(ms / 1000);
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const sec = s % 60;
+  return [h, m, sec].map(v => String(v).padStart(2, "0")).join(":");
+}
+
+function fmtFull(ms) {
+  if (ms <= 0) return "0d 00:00:00";
+  const s = Math.floor(ms / 1000);
+  const d = Math.floor(s / 86400);
+  const h = Math.floor((s % 86400) / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const sec = s % 60;
+  const hms = [h, m, sec].map(v => String(v).padStart(2, "0")).join(":");
+  return d > 0 ? `${d}d ${hms}` : hms;
+}
+
+// ── State ────────────────────────────────────────────────────────────────────
+
+let dailyKey = getDailyKey();
+let weeklyKey = getWeeklyKey();
+
+function loadChecks(storageKey, currentKey) {
+  try {
+    const raw = localStorage.getItem(storageKey);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return parsed.key === currentKey ? (parsed.checks || {}) : {};
+  } catch { return {}; }
+}
+
+function saveChecks(storageKey, currentKey, checks) {
+  try { localStorage.setItem(storageKey, JSON.stringify({ key: currentKey, checks })); } catch {}
+}
+
+let dailyChecks  = loadChecks("wf_daily",  dailyKey);
+let weeklyChecks = loadChecks("wf_weekly", weeklyKey);
+let customTasks  = (() => { try { return JSON.parse(localStorage.getItem("wf_custom") || "[]"); } catch { return []; } })();
+
+// custom check state: id -> true (daily/weekly checked) | { endsAt } (timer)
+let customChecks = (() => {
+  try {
+    const raw = localStorage.getItem("wf_custom_checks");
+    if (!raw) return {};
+    const all = JSON.parse(raw);
+    const result = {};
+    for (const [id, entry] of Object.entries(all)) {
+      if (entry.type === "daily"  && entry.key === dailyKey)  result[id] = true;
+      if (entry.type === "weekly" && entry.key === weeklyKey) result[id] = true;
+      if (entry.type === "timer") result[id] = entry;
+    }
+    return result;
+  } catch { return {}; }
+})();
+
+function saveCustomTasks()  { try { localStorage.setItem("wf_custom", JSON.stringify(customTasks)); } catch {} }
+
+function saveCustomCheck(id, type, checked, timerData) {
+  try {
+    const raw = localStorage.getItem("wf_custom_checks");
+    const all = raw ? JSON.parse(raw) : {};
+    if (!checked && type !== "timer") { delete all[id]; }
+    else if (type === "daily")  all[id] = { type: "daily",  key: dailyKey };
+    else if (type === "weekly") all[id] = { type: "weekly", key: weeklyKey };
+    else if (type === "timer")  all[id] = { type: "timer",  ...timerData };
+    localStorage.setItem("wf_custom_checks", JSON.stringify(all));
+  } catch {}
+}
+
+// ── Checkmark SVG ────────────────────────────────────────────────────────────
+
+function checkmarkSVG(color) {
+  return `<svg class="check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none">
+    <path d="M1 4L3.5 6.5L9 1" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>`;
+}
+
+// ── Render built-in lists ────────────────────────────────────────────────────
+
+function renderBuiltin(tasks, checks, containerId, accent, checkedClass, onToggle) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = "";
+  for (const task of tasks) {
+    const checked = !!checks[task.id];
+    const div = document.createElement("div");
+    div.className = "check-item" + (checked ? ` checked ${checkedClass}` : "");
+    div.innerHTML = `
+      <div class="checkbox ${checked ? checkedClass : ""}">
+        ${checked ? checkmarkSVG("#0A0A0F") : ""}
+      </div>
+      <span class="check-label">${task.label}</span>
+    `;
+    div.addEventListener("click", () => onToggle(task.id));
+    container.appendChild(div);
+  }
+}
+
+function renderDaily() {
+  renderBuiltin(BUILTIN_DAILY, dailyChecks, "daily-list", "var(--gold)", "checked-gold", (id) => {
+    dailyChecks[id] = !dailyChecks[id];
+    saveChecks("wf_daily", dailyKey, dailyChecks);
+    renderDaily();
+    updateDailyBadge();
+  });
+}
+
+function renderWeekly() {
+  renderBuiltin(BUILTIN_WEEKLY, weeklyChecks, "weekly-list", "var(--blue)", "checked-blue", (id) => {
+    weeklyChecks[id] = !weeklyChecks[id];
+    saveChecks("wf_weekly", weeklyKey, weeklyChecks);
+    renderWeekly();
+    updateWeeklyBadge();
+  });
+}
+
+function updateDailyBadge() {
+  const done = BUILTIN_DAILY.filter(t => dailyChecks[t.id]).length;
+  document.getElementById("daily-badge").textContent = `${done}/${BUILTIN_DAILY.length}`;
+}
+
+function updateWeeklyBadge() {
+  const done = BUILTIN_WEEKLY.filter(t => weeklyChecks[t.id]).length;
+  document.getElementById("weekly-badge").textContent = `${done}/${BUILTIN_WEEKLY.length}`;
+}
+
+// ── Render custom tasks ──────────────────────────────────────────────────────
+
+const timerIntervals = {};
+
+function clearTimerInterval(id) {
+  if (timerIntervals[id]) { clearInterval(timerIntervals[id]); delete timerIntervals[id]; }
+}
+
+function renderCustom() {
+  const container = document.getElementById("custom-list");
+  container.innerHTML = "";
+  Object.keys(timerIntervals).forEach(clearTimerInterval);
+
+  document.getElementById("custom-empty").style.display = customTasks.length === 0 ? "block" : "none";
+
+  const badge = document.getElementById("custom-badge");
+  if (customTasks.length > 0) {
+    badge.style.display = "";
+    badge.textContent = customTasks.length;
+  } else {
+    badge.style.display = "none";
+  }
+
+  for (const task of customTasks) {
+    const check = customChecks[task.id];
+    const isChecked = task.type !== "timer" && !!check;
+    const isTimerActive = task.type === "timer" && check && check.endsAt;
+
+    const div = document.createElement("div");
+    div.className = "custom-item" + (isChecked || isTimerActive ? (task.type === "timer" ? " active-gold" : " active-purple") : "");
+
+    let innerHTML = "";
+
+    if (task.type !== "timer") {
+      // checkbox style
+      innerHTML = `
+        <div class="checkbox ${isChecked ? "checked-purple" : ""}" style="cursor:pointer">
+          ${isChecked ? checkmarkSVG("#0A0A0F") : ""}
+        </div>
+        <span class="check-label" style="${isChecked ? "color:var(--muted);text-decoration:line-through" : ""}">${task.label}</span>
+        <span class="type-pill">${task.type}</span>
+        <button class="remove-btn" data-id="${task.id}" title="Remove">✕</button>
+      `;
+      div.style.cursor = "pointer";
+      div.addEventListener("click", (e) => {
+        if (e.target.classList.contains("remove-btn")) return;
+        const cur = !!customChecks[task.id];
+        customChecks[task.id] = !cur;
+        saveCustomCheck(task.id, task.type, !cur, null);
+        renderCustom();
+      });
+    } else {
+      // timer style
+      innerHTML = `
+        <span class="check-label">${task.label}</span>
+        <span class="type-pill">timer</span>
+        <span class="timer-display" id="td-${task.id}" style="margin-left:auto;display:flex;align-items:center;gap:6px;"></span>
+        <button class="remove-btn" data-id="${task.id}" title="Remove">✕</button>
+      `;
+    }
+
+    div.innerHTML = innerHTML;
+
+    // remove button
+    const removeBtn = div.querySelector(".remove-btn");
+    if (removeBtn) {
+      removeBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        clearTimerInterval(task.id);
+        customTasks = customTasks.filter(t => t.id !== task.id);
+        delete customChecks[task.id];
+        saveCustomTasks();
+        try {
+          const raw = localStorage.getItem("wf_custom_checks");
+          const all = raw ? JSON.parse(raw) : {};
+          delete all[task.id];
+          localStorage.setItem("wf_custom_checks", JSON.stringify(all));
+        } catch {}
+        renderCustom();
+      });
+    }
+
+    container.appendChild(div);
+
+    // wire up timer display after DOM insertion
+    if (task.type === "timer") {
+      const timerDisplay = document.getElementById(`td-${task.id}`);
+      if (isTimerActive) {
+        renderTimerActive(task, timerDisplay, check.endsAt);
+      } else {
+        const durationLabel = [
+          parseInt(task.timerH) > 0 ? `${task.timerH}h` : "",
+          parseInt(task.timerM) > 0 ? `${task.timerM}m` : "",
+        ].filter(Boolean).join(" ");
+        const btn = document.createElement("button");
+        btn.className = "start-btn";
+        btn.textContent = `START${durationLabel ? " " + durationLabel : ""}`;
+        btn.addEventListener("click", () => {
+          const durationMs = (parseInt(task.timerH || 0) * 3600 + parseInt(task.timerM || 0) * 60) * 1000;
+          if (durationMs <= 0) return;
+          const endsAt = Date.now() + durationMs;
+          const timerData = { endsAt, durationH: task.timerH, durationM: task.timerM };
+          customChecks[task.id] = timerData;
+          saveCustomCheck(task.id, "timer", true, timerData);
+          renderCustom();
+        });
+        timerDisplay.appendChild(btn);
+      }
+    }
+  }
+}
+
+function renderTimerActive(task, container, endsAt) {
+  function update() {
+    const ms = endsAt - Date.now();
+    const done = ms <= 0;
+    container.innerHTML = `
+      <span class="timer-value ${done ? "done" : ""}">${done ? "READY" : fmtHMS(ms)}</span>
+      <button class="timer-clear-btn" title="Clear timer">✕</button>
+    `;
+    container.querySelector(".timer-clear-btn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      clearTimerInterval(task.id);
+      delete customChecks[task.id];
+      try {
+        const raw = localStorage.getItem("wf_custom_checks");
+        const all = raw ? JSON.parse(raw) : {};
+        delete all[task.id];
+        localStorage.setItem("wf_custom_checks", JSON.stringify(all));
+      } catch {}
+      renderCustom();
+    });
+  }
+  update();
+  timerIntervals[task.id] = setInterval(update, 1000);
+}
+
+// ── Countdown clock tick ─────────────────────────────────────────────────────
+
+function tickClocks() {
+  document.getElementById("clock-daily").textContent  = fmtHMS(msUntilMidnight());
+  document.getElementById("clock-weekly").textContent = fmtFull(msUntilMonday());
+
+  // detect day/week rollover
+  const newDailyKey  = getDailyKey();
+  const newWeeklyKey = getWeeklyKey();
+
+  if (newDailyKey !== dailyKey) {
+    dailyKey = newDailyKey;
+    dailyChecks = {};
+    saveChecks("wf_daily", dailyKey, dailyChecks);
+    renderDaily();
+    updateDailyBadge();
+    // reset daily custom checks
+    customChecks = Object.fromEntries(
+      Object.entries(customChecks).filter(([, v]) => v && v.type !== "daily")
+    );
+    renderCustom();
+  }
+
+  if (newWeeklyKey !== weeklyKey) {
+    weeklyKey = newWeeklyKey;
+    weeklyChecks = {};
+    saveChecks("wf_weekly", weeklyKey, weeklyChecks);
+    renderWeekly();
+    updateWeeklyBadge();
+    customChecks = Object.fromEntries(
+      Object.entries(customChecks).filter(([, v]) => v && v.type !== "weekly")
+    );
+    renderCustom();
+  }
+}
+
+// ── Form logic ───────────────────────────────────────────────────────────────
+
+const addBtn     = document.getElementById("add-btn");
+const taskForm   = document.getElementById("task-form");
+const newLabel   = document.getElementById("new-label");
+const newType    = document.getElementById("new-type");
+const timerRow   = document.getElementById("timer-row");
+const timerH     = document.getElementById("timer-h");
+const timerM     = document.getElementById("timer-m");
+const confirmAdd = document.getElementById("confirm-add");
+const cancelAdd  = document.getElementById("cancel-add");
+
+addBtn.addEventListener("click", () => {
+  addBtn.style.display = "none";
+  taskForm.classList.add("open");
+  newLabel.focus();
+});
+
+cancelAdd.addEventListener("click", () => {
+  taskForm.classList.remove("open");
+  addBtn.style.display = "";
+  newLabel.value = "";
+  newType.value = "daily";
+  timerRow.classList.remove("visible");
+});
+
+newType.addEventListener("change", () => {
+  timerRow.classList.toggle("visible", newType.value === "timer");
+});
+
+newLabel.addEventListener("keydown", (e) => { if (e.key === "Enter") confirmAdd.click(); });
+
+confirmAdd.addEventListener("click", () => {
+  const label = newLabel.value.trim();
+  if (!label) { newLabel.focus(); return; }
+  const task = {
+    id: `c_${Date.now()}`,
+    label,
+    type: newType.value,
+    ...(newType.value === "timer" ? { timerH: timerH.value, timerM: timerM.value } : {}),
+  };
+  customTasks.push(task);
+  saveCustomTasks();
+  renderCustom();
+  // reset form
+  newLabel.value = "";
+  newType.value = "daily";
+  timerH.value = "0";
+  timerM.value = "30";
+  timerRow.classList.remove("visible");
+  taskForm.classList.remove("open");
+  addBtn.style.display = "";
+});
+
+// ── Init ─────────────────────────────────────────────────────────────────────
+
+renderDaily();
+renderWeekly();
+renderCustom();
+updateDailyBadge();
+updateWeeklyBadge();
+tickClocks();
+setInterval(tickClocks, 1000);
+</script>
+</body>
+</html>
